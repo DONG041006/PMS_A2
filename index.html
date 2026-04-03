@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Inventory Management</h1>
+
+        <div class="form-box">
+            <h3>Add New Item</h3>
+            <input type="text" id="itemId" placeholder="Item ID (unique)">
+            <input type="text" id="itemName" placeholder="Item Name">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <input type="number" id="price" placeholder="Price">
+            <button onclick="addItem()">Add Item</button>
+            <div id="msg"></div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search..." oninput="search()">
+        </div>
+
+        <div class="list-box">
+            <h3>Item List</h3>
+            <div id="list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
