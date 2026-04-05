@@ -1,0 +1,148 @@
+<section class="card">
+  <h2>Inventory management</h2>
+
+  <p class="feedback" *ngIf="feedback">{{ feedback }}</p>
+
+  <h3>Add item</h3>
+  <div class="form-grid">
+    <label class="field-block">
+      <span>Name</span>
+      <input [(ngModel)]="newItem.name" class="field" />
+    </label>
+    <label class="field-block">
+      <span>Category</span>
+      <select [(ngModel)]="newItem.category" class="field">
+        <option *ngFor="let c of categories" [ngValue]="c">{{ c }}</option>
+      </select>
+    </label>
+    <label class="field-block">
+      <span>Quantity</span>
+      <input [(ngModel)]="newItem.quantity" type="number" min="0" step="1" class="field" />
+    </label>
+    <label class="field-block">
+      <span>Price</span>
+      <input [(ngModel)]="newItem.price" type="number" min="0" step="0.01" class="field" />
+    </label>
+    <label class="field-block">
+      <span>Supplier</span>
+      <input [(ngModel)]="newItem.supplierName" class="field" />
+    </label>
+    <label class="field-inline">
+      <input type="checkbox" [(ngModel)]="newItem.popular" />
+      <span>Popular item</span>
+    </label>
+    <label class="field-block full">
+      <span>Comment (optional)</span>
+      <textarea [(ngModel)]="newItem.comment" rows="2" class="field"></textarea>
+    </label>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="addItem()">Add item</button>
+
+  <div class="section-divider">
+    <h3>Update by item name</h3>
+    <div class="form-row">
+      <input [(ngModel)]="editLookupName" placeholder="Exact name to find" class="field" />
+      <button type="button" class="btn btn-primary" (click)="loadItemForEdit()">Load</button>
+    </div>
+    <div class="form-grid" *ngIf="editItem as ei">
+      <label class="field-block">
+        <span>Name</span>
+        <input [(ngModel)]="ei.name" class="field" />
+      </label>
+      <label class="field-block">
+        <span>Category</span>
+        <select [(ngModel)]="ei.category" class="field">
+          <option *ngFor="let c of categories" [ngValue]="c">{{ c }}</option>
+        </select>
+      </label>
+      <label class="field-block">
+        <span>Quantity</span>
+        <input [(ngModel)]="ei.quantity" type="number" min="0" step="1" class="field" />
+      </label>
+      <label class="field-block">
+        <span>Price</span>
+        <input [(ngModel)]="ei.price" type="number" min="0" step="0.01" class="field" />
+      </label>
+      <label class="field-block">
+        <span>Supplier</span>
+        <input [(ngModel)]="ei.supplierName" class="field" />
+      </label>
+      <label class="field-inline">
+        <input type="checkbox" [(ngModel)]="ei.popular" />
+        <span>Popular</span>
+      </label>
+      <label class="field-block full">
+        <span>Comment</span>
+        <textarea [(ngModel)]="ei.comment" rows="2" class="field"></textarea>
+      </label>
+    </div>
+    <button type="button" class="btn btn-primary" *ngIf="editItem" (click)="saveEdit()">Update</button>
+  </div>
+
+  <div class="section-divider">
+    <h3>Delete by item name</h3>
+    <div class="form-row">
+      <input [(ngModel)]="deleteName" placeholder="Item name" class="field" />
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <h3>Popular items</h3>
+    <div class="table-wrap" *ngIf="popularItems.length">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of popularItems">
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.quantity }}</td>
+            <td>{{ p.price }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" *ngIf="!popularItems.length">No popular items.</p>
+  </div>
+
+  <div class="section-divider">
+    <h3>All items</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Supplier</th>
+            <th>Status</th>
+            <th>Popular</th>
+            <th>Comment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of items">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.supplierName }}</td>
+            <td>{{ item.stockStatus }}</td>
+            <td>{{ item.popular ? 'Yes' : 'No' }}</td>
+            <td>{{ item.comment || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

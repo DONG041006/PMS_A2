@@ -1,0 +1,67 @@
+<section class="card search-page">
+  <h2>Search &amp; filter</h2>
+  <p class="lead">Filter by name (partial match), category, stock status, or popular only. Leave name empty to list by filters only.</p>
+
+  <div class="filters">
+    <label class="filter-field">
+      <span>Name</span>
+      <input
+        [(ngModel)]="query"
+        (keyup.enter)="runSearch()"
+        type="search"
+        class="search-input"
+        placeholder="e.g. Laptop"
+      />
+    </label>
+    <label class="filter-field">
+      <span>Category</span>
+      <select [(ngModel)]="filterCategory" class="search-input">
+        <option value="">All</option>
+        <option *ngFor="let c of categories" [ngValue]="c">{{ c }}</option>
+      </select>
+    </label>
+    <label class="filter-field">
+      <span>Stock status</span>
+      <select [(ngModel)]="filterStatus" class="search-input">
+        <option value="">All</option>
+        <option *ngFor="let s of statuses" [ngValue]="s">{{ s }}</option>
+      </select>
+    </label>
+    <label class="filter-check">
+      <input type="checkbox" [(ngModel)]="filterPopularOnly" />
+      <span>Popular only</span>
+    </label>
+    <button type="button" class="btn btn-primary" (click)="runSearch()">Apply</button>
+  </div>
+
+  <p class="empty-hint" *ngIf="hasSearched && results.length === 0">No items match.</p>
+
+  <div class="table-wrap" *ngIf="results.length > 0">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Supplier</th>
+          <th>Status</th>
+          <th>Popular</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of results">
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price }}</td>
+          <td>{{ item.supplierName }}</td>
+          <td>{{ item.stockStatus }}</td>
+          <td>{{ item.popular ? 'Yes' : 'No' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

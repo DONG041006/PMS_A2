@@ -1,0 +1,14 @@
+<div class="app-shell">
+  <nav class="app-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <span class="sep">·</span>
+    <a routerLink="/manage" routerLinkActive="active">Manage Items</a>
+    <span class="sep">·</span>
+    <a routerLink="/search" routerLinkActive="active">Search</a>
+    <span class="sep">·</span>
+    <a routerLink="/privacy" routerLinkActive="active">Privacy</a>
+    <span class="sep">·</span>
+    <a routerLink="/help" routerLinkActive="active">Help</a>
+  </nav>
+  <router-outlet></router-outlet>
+</div>
